@@ -57,6 +57,7 @@ void Player::displayBench() const {
     cout << "Bench cards for Player " << playerName << ":\n";
     for (const Card* card : benchCards) {
         if (dynamic_cast<const PokemonCard*>(card)) continue;
+        if (dynamic_cast<const EnergyCard*>(card)) continue;
         card->displayInfo();
     }
 }

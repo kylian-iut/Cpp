@@ -20,24 +20,24 @@ class PokemonCard : public Card {
         int hp;
         array<Attack, 2> attacks;
     public:
-        PokemonCard(const std::string& name,
-                    const std::string& type,
-                    const std::string& family,
+        PokemonCard(const string& name,
+                    const string& type,
+                    const string& family,
                     int level,
                     int maximumHP,
-                    int cost1, const std::string& description1, int damage1,
-                    int cost2, const std::string& description2, int damage2);
+                    int cost1, const string& description1, int damage1,
+                    int cost2, const string& description2, int damage2);
 
         void displayInfo() const override;
-        const std::string& getPokemonType() const;
+        const string& getPokemonType() const;
         int getHP() const;
         int getMaxHP() const;
         void receiveDamage(int damage);
         void heal();
-        void attachEnergy(std::size_t attackIndex);
-        bool canUseAttack(std::size_t attackIndex) const;
-        bool performAttack(std::size_t attackIndex, PokemonCard& target);
-        const Attack& getAttack(std::size_t index) const;
+        void attachEnergy(size_t attackIndex);
+        bool canUseAttack(size_t attackIndex) const;
+        bool performAttack(size_t attackIndex, PokemonCard& target);
+        const Attack& getAttack(size_t index) const;
 };
 
 #endif
