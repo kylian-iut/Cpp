@@ -49,14 +49,46 @@ double dtw_distance(const vector<double>& serie1, const vector<double>& serie2){
     return sqrt(dp[n][m]);
 }
 
+double edr_distance(const vector<double>& x,
+                    const vector<double>& y,
+                    double epsilon) {
+    if (epsilon < 0.0)
+        throw invalid_argument("Epsilon doit etre positif ou nul.");
+
+    const size_t n = x.size();
+    const size_t m = y.size();
+
+    vector<vector<double>> dp(
+        n + 1, vector<double>(m + 1, 0.0));
+
+    for (size_t i = 0; i <= n; ++i) dp[i][0] = static_cast<double>(i);
+    for (size_t j = 0; j <= m; ++j) dp[0][j] = static_cast<double>(j);
+
+    for (size_t i = 1; i <= n; ++i) {
+        for (size_t j = 1; j <= m; ++j) {
+            const double substitution = (abs(x[i - 1] - y[j - 1]) <= epsilon)
+                                      ? 0.0 : 1.0;
+            dp[i][j] = min({
+                dp[i - 1][j] + 1.0,
+                dp[i][j - 1] + 1.0,
+                dp[i - 1][j - 1] + substitution
+            });
+        }
+    }
+    return dp[n][m];
+}
+
 KNN::KNN(int _k, const string& mesure):
     k(_k), similarity_measure(mesure){
         if (_k <= 0) throw invalid_argument("La valeur de k doit être plus grand que 0.");
-        if (mesure != "dtw" && mesure != "dtw_distance" 
+        if (mesure != "dtw" && mesure != "dtw_distance" && mesure != "edr_distance" && mesure !="edr"
             && mesure != "euclidean_distance") throw invalid_argument("Mesure inconnue : "+mesure);
     }
 
 double KNN::distance(const vector<double>& serie1, const vector<double>& serie2) const {
+    if (similarity_measure == "edr" || similarity_measure == "edr_distance"){
+        return edr_distance(serie1,serie2);
+    }
     if (similarity_measure == "dtw " || similarity_measure == "dtw_distance"){
         return dtw_distance(serie1, serie2);
     }

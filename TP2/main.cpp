@@ -55,5 +55,9 @@ int main() {
     cout << "Accuracy KNN (k=3, Euclidienne) : "
          << knn_3.evaluate(trainData, testData, ground_truth) << endl;
 
+    KNN knn_4(3, "edr");
+    cout << "Accuracy KNN (k=4, EDR) : "
+         << knn_4.evaluate(trainData, testData, ground_truth) << endl;
+
     return 0;
 }
